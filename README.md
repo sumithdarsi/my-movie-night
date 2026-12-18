@@ -1,6 +1,6 @@
 # My Movie Night
 
-A personal, dark cinematic movie-night homepage for Sumith, presented by Sweety.
+A personal, dark cinematic movie-night homepage for basic webpage of movies.
 
 Built as a single self-contained HTML file — no build step, no dependencies. Open `index.html` in any browser.
 
