@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>My Movie Night — For Sumith, by Sweety</title>
-<meta name="description" content="Sumith's movie-night app by Sweety: live search, filters, sorting, a watchlist, and editable movie links ready for GitHub Pages.">
+<meta name="description" content="Sumith's movie-night app by Sweety: a floating multiverse of films with live search, filters, sorting, a watchlist, and your own movie links saved in your browser.">
 <style>
 :root{
   --bg:#070708; --bg2:#0d0d10; --panel:#16161b; --panel2:#1e1e26;
@@ -329,19 +329,263 @@ footer{
 .sheet-actions .btn-watch{background:#fff;color:#000}
 .sheet-actions .btn-watch:hover{background:#e6e6e6}
 .sheet-actions .btn-watch.is-empty{background:#2a2a32;color:#d8d8e2;border:1px dashed rgba(255,255,255,.45);cursor:default}
-.link-note{margin:14px 0 0;color:var(--faint);font-size:13px;line-height:1.55}
-.link-note code{color:#ffd7d9;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px;font-size:12px}
+.link-note{margin:10px 0 0;color:var(--faint);font-size:13px;line-height:1.55}
+.link-editor{
+  margin-top:22px;padding:18px;border-radius:12px;background:#202028;
+  border:1px solid rgba(255,255,255,.09);
+}
+.link-editor [hidden]{display:none!important}
+.link-editor label{display:block;font-size:15px;font-weight:800;margin-bottom:10px}
+.link-row{display:flex;flex-wrap:wrap;gap:10px}
+.link-row input{
+  flex:1 1 240px;min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.28);
+  background:#101014;color:#fff;padding:11px 13px;font:inherit;font-size:15px;min-width:0;
+}
+.link-row input::placeholder{color:#8b8b96}
+.link-row input:focus{outline:3px solid #fff;outline-offset:2px}
+.link-row input[aria-invalid="true"]{border-color:#ff6b74}
+.link-error{margin:10px 0 0;color:#ff9aa1;font-size:14px;line-height:1.5;font-weight:600}
+.link-saved{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.link-saved-label{font-size:15px;font-weight:800}
+.link-saved-url{
+  flex:1 1 200px;min-width:0;color:var(--muted);font-size:14px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.link-saved .btn{min-height:40px}
 
-/* sections are fully visible in the normal flow; motion stays on
-   hover, the poster rail, the accordion and the preview sheet */
+/* ---------- Floating multiverse + 3D ----------
+   Cosmic black/navy, heroic red, gold portal glow, indigo/plum nebula.
+   Transform/opacity only; JS drives the scroll-linked 3D, CSS the
+   gentle idle float. Everything decorative sits behind the content. */
+:root{--gold:#f5c451;--gold-soft:#ffd98a;--cosmic:#05060f}
+body{
+  background:
+    radial-gradient(1100px 620px at 82% -6%,rgba(91,46,229,.34),transparent 62%),
+    radial-gradient(900px 560px at 8% 18%,rgba(229,9,20,.16),transparent 60%),
+    radial-gradient(1000px 700px at 55% 88%,rgba(61,18,80,.4),transparent 64%),
+    linear-gradient(180deg,#070818 0%,var(--cosmic) 34%,#0a0618 72%,#05060f 100%);
+  background-attachment:fixed;
+}
+main,footer{position:relative;z-index:1}
+.multiverse{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.mv-layer{position:absolute;inset:-4%;will-change:transform}
+.mv-nebula{
+  background:
+    radial-gradient(620px 380px at 18% 26%,rgba(123,92,255,.3),transparent 66%),
+    radial-gradient(540px 340px at 84% 20%,rgba(229,9,127,.2),transparent 66%),
+    radial-gradient(700px 460px at 66% 82%,rgba(38,64,180,.32),transparent 68%),
+    radial-gradient(420px 300px at 30% 78%,rgba(245,196,81,.1),transparent 66%);
+}
+.mv-stars span{position:absolute;border-radius:50%;background:#fff}
+.mv-stars span.gold{background:var(--gold-soft)}
+.mv-stars span.twinkle{animation:twinkle 3.6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.mv-strands{width:108%;height:108%;opacity:.55}
+.mv-strands path{animation:strandFlow 26s linear infinite}
+@keyframes strandFlow{to{stroke-dashoffset:-340}}
+.mv-ring{position:absolute;will-change:transform}
+.ring-spin{
+  width:100%;height:100%;border-radius:50%;position:relative;
+  border:3px dashed rgba(245,196,81,.75);
+  filter:drop-shadow(0 0 14px rgba(245,196,81,.55)) drop-shadow(0 0 42px rgba(229,9,20,.35));
+  animation:ringSpin 46s linear infinite;
+  -webkit-mask-image:conic-gradient(from 12deg,#000 0 62%,transparent 62% 71%,#000 71% 100%);
+          mask-image:conic-gradient(from 12deg,#000 0 62%,transparent 62% 71%,#000 71% 100%);
+}
+.ring-spin::before{
+  content:"";position:absolute;inset:9%;border-radius:50%;
+  border:2px dashed rgba(255,92,138,.65);
+  -webkit-mask-image:conic-gradient(from 200deg,#000 0 48%,transparent 48% 58%,#000 58% 100%);
+          mask-image:conic-gradient(from 200deg,#000 0 48%,transparent 48% 58%,#000 58% 100%);
+}
+.ring-spin::after{
+  content:"";position:absolute;inset:-7%;border-radius:50%;
+  border:1px solid rgba(245,196,81,.28);
+}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.ring-a{width:340px;height:340px;top:-120px;right:-90px;opacity:.8}
+.ring-b{width:230px;height:230px;top:44%;left:-110px;opacity:.6}
+.ring-b .ring-spin{animation-direction:reverse;animation-duration:58s}
+.ring-c{width:170px;height:170px;bottom:-60px;right:12%;opacity:.55}
+.ring-c .ring-spin{animation-duration:38s}
+.mv-shard{
+  position:absolute;will-change:transform;opacity:.85;
+  background:linear-gradient(150deg,rgba(245,196,81,.9),rgba(229,9,20,.55) 55%,rgba(91,46,229,.7));
+  clip-path:polygon(50% 0,100% 78%,18% 100%,0 34%);
+  filter:drop-shadow(0 10px 22px rgba(0,0,0,.55));
+  animation:shardFloat 7s ease-in-out infinite alternate;
+}
+@keyframes shardFloat{
+  from{transform:translateY(-9px) rotate(-4deg)}
+  to{transform:translateY(11px) rotate(5deg)}
+}
+.shard-a{width:34px;height:52px;top:19%;left:6%}
+.shard-b{width:22px;height:36px;top:63%;right:5%;animation-delay:-2.4s;animation-duration:8.5s}
+.shard-c{width:16px;height:26px;top:36%;right:13%;animation-delay:-4s;animation-duration:6.2s}
+.shard-d{width:26px;height:42px;bottom:14%;left:11%;animation-delay:-1.2s;animation-duration:9.4s}
+@media(max-width:640px){
+  .ring-a{width:230px;height:230px;top:-90px;right:-80px}
+  .ring-b{width:160px;height:160px;left:-80px}
+  .shard-c{display:none}
+}
+
+/* hero depth layers */
+.hero-collage{will-change:transform}
+.hero-shade{
+  background:
+    radial-gradient(ellipse 90% 65% at 50% 42%,rgba(5,6,20,.34),rgba(5,6,20,.82) 78%),
+    linear-gradient(180deg,rgba(5,6,20,.78) 0%,rgba(5,6,20,.18) 34%,rgba(5,6,20,.3) 62%,rgba(5,6,20,.9) 100%);
+}
+.hero-portal{
+  position:absolute;left:50%;top:50%;width:min(88vmin,680px);aspect-ratio:1;
+  transform:translate(-50%,-54%);opacity:.85;pointer-events:none;will-change:transform;
+}
+.hero-inner{position:relative;z-index:1;will-change:transform}
+.hero h1{text-shadow:0 6px 34px rgba(0,0,0,.75),0 0 64px rgba(91,46,229,.35)}
+.hero h1 em{text-shadow:0 0 26px rgba(229,9,20,.65)}
+.wordmark{text-shadow:0 0 22px rgba(229,9,20,.55)}
+.chip{border-color:rgba(245,196,81,.4);animation:chipFloat 5.6s ease-in-out infinite alternate}
+.chip:nth-child(2){animation-delay:-1.8s}
+.chip:nth-child(3){animation-delay:-3.4s}
+@keyframes chipFloat{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+
+/* buttons & accents in the theme palette */
+.btn-red{
+  background:linear-gradient(160deg,#f6121d,var(--red) 45%,var(--red-dark));
+  box-shadow:0 10px 26px rgba(229,9,20,.38),inset 0 1px 0 rgba(255,217,138,.45);
+}
+.btn-red:hover{box-shadow:0 14px 32px rgba(229,9,20,.5),inset 0 1px 0 rgba(255,217,138,.55)}
+.btn-ghost{border:1px solid rgba(245,196,81,.35)}
+.btn-outline:hover{border-color:var(--gold-soft)}
+.section h2{position:relative;padding-bottom:14px}
+.section h2::after{
+  content:"";position:absolute;left:2px;bottom:0;width:74px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--red),var(--gold),transparent);
+  box-shadow:0 0 14px rgba(245,196,81,.5);
+}
+.closing h2::after{left:50%;transform:translateX(-50%)}
+.mood-btn:hover,.view-btn:hover{border-color:var(--gold-soft)}
+.count-badge{background:linear-gradient(160deg,#f6121d,var(--red-dark));box-shadow:0 0 12px rgba(229,9,20,.6)}
+.controls{
+  background:linear-gradient(165deg,rgba(27,33,69,.55),rgba(18,10,38,.62));
+  border-color:rgba(245,196,81,.22);
+  box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(6px);
+}
+.has-link{color:var(--gold-soft);font-weight:800}
+
+/* 3D poster rail: JS angles each card by its place in the rail and
+   its progress through the viewport; pointer adds a fine tilt. */
+.poster-row{perspective:1150px;perspective-origin:50% 42%}
+.rank-item{transform-style:preserve-3d;will-change:transform}
+.rank-num{transform:translateZ(-46px);text-shadow:0 18px 34px rgba(0,0,0,.6)}
+.poster-wrap{transform-style:preserve-3d}
+/* the artwork floats inside its button, so the tap target stays put */
+.poster-art{animation:posterFloat 6.4s ease-in-out infinite alternate}
+.rank-item:nth-child(3n+2) .poster-art{animation-delay:-2.1s}
+.rank-item:nth-child(3n) .poster-art{animation-delay:-4.3s}
+.rank-item:hover .poster-art,.rank-item:focus-within .poster-art{animation-play-state:paused}
+@keyframes posterFloat{from{transform:translateY(-3px)}to{transform:translateY(5px)}}
+.poster{transform-style:preserve-3d;transition:transform .28s ease;will-change:transform}
+.poster.tilting{transition:transform .1s ease-out}
+.poster:hover{transform:translateY(-8px) rotateX(3deg) rotateY(-4deg) scale(1.03)}
+.poster-art{
+  box-shadow:0 26px 44px rgba(0,0,0,.68),0 6px 16px rgba(0,0,0,.55),
+    0 0 0 1px rgba(245,196,81,.16),0 18px 44px -12px rgba(91,46,229,.55);
+}
+.poster-gloss{
+  position:absolute;inset:0;z-index:1;border-radius:12px;pointer-events:none;opacity:0;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,38%),
+    rgba(255,255,255,.34),rgba(255,217,138,.12) 42%,transparent 68%);
+  transition:opacity .25s ease;
+}
+.poster:hover .poster-gloss,.poster.tilting .poster-gloss{opacity:1}
+.poster-tag{background:linear-gradient(160deg,#f6121d,var(--red-dark));box-shadow:0 4px 14px rgba(229,9,20,.55)}
+.mini-watch{box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.mini-watch:hover{border-color:var(--gold-soft)}
+.arrow-btn{border:1px solid rgba(245,196,81,.3);box-shadow:0 16px 34px rgba(0,0,0,.55)}
+
+/* floating feature cards + icons */
+.cards{perspective:1100px}
+.card{
+  border-color:rgba(245,196,81,.24);
+  box-shadow:0 28px 54px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,217,138,.22),
+    inset 0 -30px 50px -30px rgba(229,9,20,.4);
+  transform-style:preserve-3d;will-change:transform;
+  transition:box-shadow .3s ease;
+}
+.card:hover{
+  box-shadow:0 38px 68px rgba(0,0,0,.6),0 0 34px -6px rgba(245,196,81,.35),
+    inset 0 1px 0 rgba(255,217,138,.35);
+}
+.card .icon{color:var(--gold-soft);animation:iconFloat 5.2s ease-in-out infinite alternate}
+.card:nth-child(2) .icon{animation-delay:-1.4s;color:#ff8f96}
+.card:nth-child(3) .icon{animation-delay:-2.8s}
+.card:nth-child(4) .icon{animation-delay:-4s;color:#ff8f96}
+.card .icon svg{filter:drop-shadow(0 12px 16px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(245,196,81,.35))}
+@keyframes iconFloat{
+  from{transform:translateY(-5px) rotate(-3deg)}
+  to{transform:translateY(7px) rotate(3deg)}
+}
+.faq-item{
+  background:linear-gradient(165deg,rgba(38,36,64,.92),rgba(24,20,44,.94));
+  border:1px solid rgba(245,196,81,.16);
+  box-shadow:0 18px 38px rgba(0,0,0,.45);
+}
+.faq-q:hover{background:rgba(255,255,255,.06)}
+.faq-q .plus{color:var(--gold-soft);text-shadow:0 0 16px rgba(245,196,81,.55)}
+.recent-row{perspective:900px}
+.recent-item{transform-style:preserve-3d;transition:transform .25s ease}
+.recent-item:hover{transform:translateY(-5px) rotateY(-6deg) rotateX(3deg)}
+footer{border-top-color:rgba(245,196,81,.25)}
+.footer-brand{text-shadow:0 0 18px rgba(229,9,20,.5)}
+
+/* preview sheet rises out of the multiverse */
+.overlay{perspective:1200px}
+.sheet{
+  border:1px solid rgba(245,196,81,.24);
+  box-shadow:0 40px 90px rgba(0,0,0,.85),0 0 60px -18px rgba(245,196,81,.4);
+}
+@keyframes sheetIn{
+  from{transform:translateY(34px) rotateX(7deg) scale(.98);opacity:.4}
+  to{transform:translateY(0) rotateX(0) scale(1);opacity:1}
+}
+.link-editor{border-color:rgba(245,196,81,.24)}
+.link-row input:focus{outline-color:var(--gold-soft)}
+
+/* sections are fully visible in the normal flow; JS adds the
+   scroll-linked 3D only when motion is welcome */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{opacity:1;transform:none}
+  .poster:hover,.recent-item:hover{transform:none}
+  .poster-gloss{display:none}
 }
 </style>
 </head>
 <body>
+
+<!-- Floating multiverse backdrop: nebula, stars, timeline strands,
+     fractured portal rings and shards, all original and decorative. -->
+<div class="multiverse" aria-hidden="true">
+  <div class="mv-layer mv-nebula" data-depth="8"></div>
+  <div class="mv-layer mv-stars" id="mvStars" data-depth="18"></div>
+  <svg class="mv-layer mv-strands" data-depth="12" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <path d="M-40,180 C320,60 620,320 980,190 S1380,90 1500,150" fill="none" stroke="#f5c451" stroke-width="2" stroke-dasharray="3 14" opacity=".5"/>
+    <path d="M-40,640 C300,520 560,780 920,640 S1340,540 1500,610" fill="none" stroke="#e50914" stroke-width="2" stroke-dasharray="3 16" opacity=".45"/>
+    <path d="M-40,420 C360,300 700,540 1060,400 S1400,320 1500,380" fill="none" stroke="#7b5cff" stroke-width="2" stroke-dasharray="3 18" opacity=".5"/>
+    <path d="M240,-40 C420,260 300,560 520,940" fill="none" stroke="#f5c451" stroke-width="1.5" stroke-dasharray="2 16" opacity=".35"/>
+    <path d="M1180,-40 C1020,280 1160,580 960,940" fill="none" stroke="#ff5c8a" stroke-width="1.5" stroke-dasharray="2 16" opacity=".35"/>
+  </svg>
+  <div class="mv-ring ring-a" data-depth="26"><div class="ring-spin"></div></div>
+  <div class="mv-ring ring-b" data-depth="20"><div class="ring-spin"></div></div>
+  <div class="mv-ring ring-c" data-depth="32"><div class="ring-spin"></div></div>
+  <div class="mv-shard shard-a" data-depth="30"></div>
+  <div class="mv-shard shard-b" data-depth="22"></div>
+  <div class="mv-shard shard-c" data-depth="36"></div>
+  <div class="mv-shard shard-d" data-depth="16"></div>
+</div>
 
 <header class="topbar">
   <div class="wordmark">Movie<span>Night</span></div>
@@ -360,7 +604,8 @@ footer{
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-collage" id="heroCollage" aria-hidden="true"></div>
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-inner">
+    <div class="hero-portal" id="heroPortal" aria-hidden="true"><div class="ring-spin"></div></div>
+    <div class="hero-inner" id="heroInner">
       <h1 id="heroTitle">Sumith, your next favourite film is <em>already queued.</em></h1>
       <p class="hero-sub">Search, filter and build your watchlist from ten original stories &mdash; then drop in your own movie links and press play.</p>
       <div class="hero-cta">
@@ -469,8 +714,8 @@ footer{
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v3l2 2"/></svg></div>
       </article>
       <article class="card reveal">
-        <h3>Your links, one edit away</h3>
-        <p>Paste your own movie or trailer link into the MOVIES list in the code, and that film&rsquo;s Watch button lights up.</p>
+        <h3>Your links, your way</h3>
+        <p>Tap any poster and paste your own movie or trailer link right there. It&rsquo;s saved in your browser, and Watch opens it.</p>
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h12l-1.5 18h-9z"/><path d="M6.8 9h10.4M7.6 15h8.8"/><circle cx="12" cy="12" r="1.4"/></svg></div>
       </article>
     </div>
@@ -498,7 +743,7 @@ footer{
       <a href="#whyTitle">Why press play</a>
       <a href="#faqTitle">Questions</a>
     </nav>
-    <p class="footer-small">Made for Sumith by Sweety. Every title, story and poster here is original &mdash; add your own movie links in the MOVIES list at the top of the script, then push this single index.html to GitHub Pages.</p>
+    <p class="footer-small">Made for Sumith by Sweety. Every title, story and poster here is original &mdash; add your own link on any film&rsquo;s preview and it&rsquo;s saved in your browser for your next visit.</p>
   </div>
 </footer>
 
@@ -519,7 +764,25 @@ footer{
         <button class="btn btn-red" type="button" id="sheetAdd"></button>
         <button class="btn btn-outline" type="button" id="sheetAnother">Pick another</button>
       </div>
-      <p class="link-note" id="sheetLinkNote"></p>
+      <div class="link-editor" id="linkEditor">
+        <div class="link-saved" id="linkSaved" hidden>
+          <span class="link-saved-label">Your link</span>
+          <span class="link-saved-url" id="linkSavedUrl"></span>
+          <button class="btn btn-outline btn-small" type="button" id="linkEdit">Edit</button>
+          <button class="btn btn-outline btn-small" type="button" id="linkRemove">Remove</button>
+        </div>
+        <form id="linkForm" novalidate>
+          <label for="linkInput" id="linkLabel">Add your own link for this movie</label>
+          <div class="link-row">
+            <input id="linkInput" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+              placeholder="Paste a movie or trailer link&hellip;" aria-describedby="linkHint linkError">
+            <button class="btn btn-red btn-small" type="submit" id="linkSave">Save link</button>
+            <button class="btn btn-outline btn-small" type="button" id="linkCancel" hidden>Cancel</button>
+          </div>
+          <p class="link-error" id="linkError" role="alert" hidden></p>
+          <p class="link-note" id="linkHint"></p>
+        </form>
+      </div>
     </div>
   </div>
 </div>
@@ -528,14 +791,14 @@ footer{
 "use strict";
 
 /* =====================================================================
-   EDIT YOUR MOVIES HERE  (Sumith — this is the only part you need)
+   THE MOVIES
    ---------------------------------------------------------------------
-   Each movie below has a  link: ""  field.
-   Paste your own movie / trailer link between the quotes, like:
-        link: "https://example.com/your-movie-link",
-   Save the file, push it to GitHub, and that movie's Watch button
-   will open your link in a new tab. Leave link: "" empty and the
-   button will politely say "Add your link" instead of going nowhere.
+   Visitors add their own link for a film right on the site: tap a
+   poster, paste a movie / trailer link in the preview, and Save.
+   Their link is kept in their own browser (localStorage) and that
+   film's Watch button opens it in a new tab.
+   The optional  link: ""  field below is a built-in default link —
+   fill one in only if you want every visitor to start with it.
    You can also edit any title, year, genre, mood, rating, runtime
    (mins), synopsis (syn) — or copy a whole { ... } block to add
    a new movie. Keep the commas between blocks.
@@ -583,6 +846,70 @@ var MOVIES = [
    why:"A love letter to movies with a proper shiver down the spine. Save it for last."}
 ];
 var MOODS = ["All","Cozy","Thrilling","Funny","Heartfelt"];
+
+/* ---------- Visitor links, kept in their own browser ---------- */
+var LINK_STORAGE_KEY="my-movie-night-links-v1";
+var visitorLinks={};   /* movie title -> url, or "" if the visitor removed a default */
+var linkStorageOK=false;
+(function loadVisitorLinks(){
+  try{
+    var probe="__mn_probe__";
+    window.localStorage.setItem(probe,"1");
+    window.localStorage.removeItem(probe);
+    linkStorageOK=true;
+    var raw=window.localStorage.getItem(LINK_STORAGE_KEY);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      if(parsed && typeof parsed==="object") visitorLinks=parsed;
+    }
+  }catch(e){
+    linkStorageOK=false;   /* storage blocked: links still work for this visit */
+    visitorLinks={};
+  }
+})();
+function persistVisitorLinks(){
+  if(!linkStorageOK) return;
+  try{ window.localStorage.setItem(LINK_STORAGE_KEY,JSON.stringify(visitorLinks)); }
+  catch(e){ linkStorageOK=false; }
+}
+/* The link Watch should open: the visitor's saved one wins over any default. */
+function effectiveLink(i){
+  var f=MOVIES[i];
+  if(Object.prototype.hasOwnProperty.call(visitorLinks,f.title)){
+    return String(visitorLinks[f.title]||"").trim();
+  }
+  var d=String(f.link||"").trim();
+  return d==="#"?"":d;
+}
+function setVisitorLink(i,url){
+  visitorLinks[MOVIES[i].title]=url;
+  persistVisitorLinks();
+}
+function clearVisitorLink(i){
+  /* If the film ships with a default link, remember the removal;
+     otherwise just forget the visitor's link. */
+  if(String(MOVIES[i].link||"").trim()) visitorLinks[MOVIES[i].title]="";
+  else delete visitorLinks[MOVIES[i].title];
+  persistVisitorLinks();
+}
+/* Accept "youtube.com/watch?v=…" as readily as a full https:// address. */
+function normalizeLink(text){
+  var t=String(text||"").trim();
+  if(!t) return {error:"Paste a link first — a movie or trailer address works great."};
+  if(/\s/.test(t)) return {error:"That has spaces in it, so it doesn't look like a link yet. Paste the full web address, like youtube.com/watch?v=…"};
+  var candidate=t;
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(candidate)) candidate="https://"+candidate;
+  var url;
+  try{ url=new URL(candidate); }
+  catch(e){ return {error:"That doesn't look like a link yet. Paste the full web address, like youtube.com/watch?v=…"}; }
+  if(url.protocol!=="http:" && url.protocol!=="https:"){
+    return {error:"Only regular web links (http or https) can be saved here."};
+  }
+  if(url.hostname!=="localhost" && url.hostname.indexOf(".")===-1){
+    return {error:"That doesn't look like a complete link yet — it needs a site name like youtube.com in it."};
+  }
+  return {url:url.href};
+}
 
 /* ---------- Original poster art, drawn in SVG ---------- */
 function stars(seed,n,w,h){
@@ -776,9 +1103,11 @@ function renderRow(resetScroll){
       +'<div class="poster-wrap">'
       +'<button class="poster" type="button" data-index="'+i+'" aria-label="Preview number '+(i+1)+': '+f.title+'">'
       +'<span class="poster-art">'+artSVG(f,240,360)
+      +'<span class="poster-gloss" aria-hidden="true"></span>'
       +(f.tag?'<span class="poster-tag">'+f.tag+'</span>':"")
       +'<span class="poster-title">'+f.title+'</span></span>'
-      +'<span class="poster-meta" style="display:block">'+f.genre+' &middot; '+f.mins+' &middot; '+f.match+'% match</span>'
+      +'<span class="poster-meta" style="display:block">'+f.genre+' &middot; '+f.mins+' &middot; '+f.match+'% match'
+      +(effectiveLink(i)?' &middot; <span class="has-link">&#9654; your link</span>':"")+'</span>'
       +'</button>'
       +'<button class="mini-watch" type="button" data-watch="'+i+'" aria-pressed="'+inList+'">'
       +(inList?"✓ In my list":"+ My list")+'</button>'
@@ -800,6 +1129,7 @@ function renderRow(resetScroll){
   Array.prototype.forEach.call(row.querySelectorAll("[data-watch]"),function(btn){
     btn.addEventListener("click",function(){toggleWatchlist(+btn.getAttribute("data-watch"));});
   });
+  if(typeof requestFX==="function") requestFX();
 }
 
 function renderRecent(){
@@ -885,27 +1215,64 @@ var overlay=document.getElementById("overlay"),
     sheetAdd=document.getElementById("sheetAdd"),
     sheetWatch=document.getElementById("sheetWatch"),
     sheetWatchlist=document.getElementById("sheetWatchlist"),
-    sheetLinkNote=document.getElementById("sheetLinkNote"),
-    currentIndex=0,lastFocus=null;
+    linkForm=document.getElementById("linkForm"),
+    linkInput=document.getElementById("linkInput"),
+    linkLabel=document.getElementById("linkLabel"),
+    linkError=document.getElementById("linkError"),
+    linkHint=document.getElementById("linkHint"),
+    linkSaved=document.getElementById("linkSaved"),
+    linkSavedUrl=document.getElementById("linkSavedUrl"),
+    linkCancel=document.getElementById("linkCancel"),
+    currentIndex=0,lastFocus=null,editingLink=false;
 
-function hasLink(f){
-  return !!(f.link && String(f.link).trim() && String(f.link).trim()!=="#");
+function showLinkError(message){
+  if(message){
+    linkError.textContent=message;
+    linkError.hidden=false;
+    linkInput.setAttribute("aria-invalid","true");
+  }else{
+    linkError.textContent="";
+    linkError.hidden=true;
+    linkInput.removeAttribute("aria-invalid");
+  }
 }
-function refreshSheetButtons(){
-  var f=MOVIES[currentIndex];
-  if(hasLink(f)){
-    sheetWatch.href=String(f.link).trim();
+/* resetInput=true when opening a film or finishing an edit, so a
+   half-typed link is never wiped by an unrelated button refresh. */
+function renderLinkEditor(resetInput){
+  var link=effectiveLink(currentIndex);
+  var showForm=editingLink||!link;
+  linkSaved.hidden=showForm;
+  linkForm.hidden=!showForm;
+  linkCancel.hidden=!editingLink;
+  linkLabel.textContent=editingLink
+    ? "Edit your link for this movie"
+    : "Add your own link for this movie";
+  linkHint.textContent=linkStorageOK
+    ? "Saved in this browser, just for you — it'll still be here next visit, and Watch opens it in a new tab."
+    : "Saved for this visit — this browser isn't keeping storage right now, so it may not be here next time.";
+  if(!showForm){
+    linkSavedUrl.textContent=link;
+    linkSavedUrl.title=link;
+  }
+  if(resetInput){
+    linkInput.value=editingLink?link:"";
+    showLinkError("");
+  }
+}
+function refreshSheetButtons(resetLinkInput){
+  var link=effectiveLink(currentIndex);
+  if(link){
+    sheetWatch.href=link;
     sheetWatch.className="btn btn-watch";
     sheetWatch.innerHTML="&#9654;&nbsp; Watch now";
     sheetWatch.removeAttribute("aria-disabled");
-    sheetLinkNote.textContent="Opens your link in a new tab.";
   }else{
     sheetWatch.removeAttribute("href");
     sheetWatch.className="btn btn-watch is-empty";
-    sheetWatch.innerHTML="&#9654;&nbsp; Add your link";
+    sheetWatch.innerHTML="&#9654;&nbsp; Watch";
     sheetWatch.setAttribute("aria-disabled","true");
-    sheetLinkNote.innerHTML="No link yet for this one. Paste yours into this movie&rsquo;s <code>link: \"\"</code> field in the MOVIES list at the top of the script, push to GitHub, and Watch lights up.";
   }
+  renderLinkEditor(!!resetLinkInput);
   var inList=!!watchlist[currentIndex];
   sheetWatchlist.textContent=inList?"✓ In my watchlist":"+ Add to watchlist";
   sheetWatchlist.setAttribute("aria-pressed",inList?"true":"false");
@@ -935,7 +1302,8 @@ function openPreview(i){
     +(watchlist[i]?'<span class="chip">In your watchlist</span>':"");
   sheetSyn.textContent=f.syn;
   sheetWhy.innerHTML="<strong>Why tonight:</strong> "+f.why;
-  refreshSheetButtons();
+  editingLink=false;
+  refreshSheetButtons(true);
   if(!overlay.classList.contains("open")){
     lastFocus=document.activeElement;
     overlay.classList.add("open");
@@ -950,7 +1318,42 @@ function closePreview(){
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
 sheetWatch.addEventListener("click",function(e){
-  if(!hasLink(MOVIES[currentIndex])) e.preventDefault();
+  if(!effectiveLink(currentIndex)){
+    e.preventDefault();
+    linkInput.focus();
+  }
+});
+linkForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  var result=normalizeLink(linkInput.value);
+  if(result.error){
+    showLinkError(result.error);
+    linkInput.focus();
+    return;
+  }
+  setVisitorLink(currentIndex,result.url);
+  editingLink=false;
+  refreshSheetButtons(true);
+  renderRow(false);   /* poster gains its "your link" marker */
+  sheetWatch.focus();
+});
+linkInput.addEventListener("input",function(){ showLinkError(""); });
+document.getElementById("linkEdit").addEventListener("click",function(){
+  editingLink=true;
+  refreshSheetButtons(true);
+  linkInput.focus();
+  linkInput.select();
+});
+document.getElementById("linkRemove").addEventListener("click",function(){
+  clearVisitorLink(currentIndex);
+  editingLink=false;
+  refreshSheetButtons(true);
+  renderRow(false);
+  linkInput.focus();
+});
+linkCancel.addEventListener("click",function(){
+  editingLink=false;
+  refreshSheetButtons(true);
 });
 sheetWatchlist.addEventListener("click",function(){toggleWatchlist(currentIndex);});
 sheetAdd.addEventListener("click",function(){
@@ -965,7 +1368,13 @@ document.getElementById("sheetAnother").addEventListener("click",function(){
 document.getElementById("sheetClose").addEventListener("click",closePreview);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closePreview();});
 document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&overlay.classList.contains("open"))closePreview();
+  if(e.key!=="Escape"||!overlay.classList.contains("open"))return;
+  if(document.activeElement===linkInput&&editingLink){
+    editingLink=false;
+    refreshSheetButtons(true);
+    return;
+  }
+  closePreview();
 });
 
 function randomPick(){
@@ -984,7 +1393,7 @@ var FAQS=[
   ["How do I choose tonight's film?","Tap any poster in the top 10 to see a preview — the story, the runtime and why it suits tonight. When one feels right, tap “Make it tonight's pick” and you're done deciding."],
   ["What if I can't decide at all?","That's what “Surprise me” is for. Sweety will pick one at random, and the rule of the house is: the first surprise counts. No re-rolls, no take-backs."],
   ["Can I search and filter?","Yes — type in the search box and the posters update as you type. You can also filter by genre and mood, sort by match, year or title, and flip to My watchlist to see only the movies you saved with + My list."],
-  ["How do I add my own movie links?","Open index.html and find the MOVIES list near the top of the script — it is marked EDIT YOUR MOVIES HERE. Paste your link into that movie's link field, save, and push to GitHub. Its Watch button will then open your link in a new tab. Until you add one, the button says Add your link instead of going nowhere."],
+  ["How do I add my own movie links?","Tap any poster to open its preview, paste your movie or trailer link into the box there, and tap Save link. The Watch button then opens your link in a new tab, and it's remembered in your browser for next time. You can edit or remove it from the same preview whenever you like."],
   ["What's the ideal snack situation?","Popcorn for thrillers, something sweet for the cozy picks, and a full intermission refill for anything over two hours. Sweety recommends preparing snacks before pressing play, not during the opening scene."]
 ];
 var faqHost=document.getElementById("faq");
@@ -1014,9 +1423,180 @@ FAQS.forEach(function(pair,i){
   faqHost.appendChild(item);
 });
 
+/* ---------- Floating multiverse + scroll-driven 3D ----------
+   One rAF loop, transform/opacity only. It runs while scrolling or
+   while the pointer parallax settles, then stops. Reduced-motion
+   visitors get the same page, perfectly still. */
+var reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* starfield */
+(function makeStars(){
+  var host=document.getElementById("mvStars");
+  if(!host)return;
+  var html="",count=window.innerWidth<640?55:95;
+  for(var i=0;i<count;i++){
+    var size=(Math.random()*2.1+0.8).toFixed(1);
+    var cls=(Math.random()<0.22?"gold ":"")+(Math.random()<0.45?"twinkle":"");
+    html+='<span class="'+cls+'" style="left:'+(Math.random()*100).toFixed(2)
+      +'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+size+'px;height:'+size
+      +'px;opacity:'+(0.3+Math.random()*0.7).toFixed(2)
+      +';animation-delay:-'+(Math.random()*3.6).toFixed(2)+'s"></span>';
+  }
+  host.innerHTML=html;
+})();
+
+var fxTicking=false,pointerTX=0,pointerTY=0,pointerX=0,pointerY=0;
+var mvLayers=Array.prototype.slice.call(
+  document.querySelectorAll(".mv-layer,.mv-ring"));
+/* Headings and controls stay put and fully readable; cards, questions
+   and the closing block do the scroll-linked tilting. */
+var revealEls=Array.prototype.slice.call(
+  document.querySelectorAll(".card,.faq-item,.closing"));
+var heroCollage=document.getElementById("heroCollage"),
+    heroPortal=document.getElementById("heroPortal"),
+    heroInner=document.getElementById("heroInner");
+
+function clamp(v,lo,hi){return v<lo?lo:(v>hi?hi:v);}
+
+function fxFrame(){
+  fxTicking=false;
+  if(reducedMotion)return;
+  var vh=window.innerHeight,scrollY=window.scrollY||0;
+
+  /* pointer parallax eases toward its target */
+  pointerX+=(pointerTX-pointerX)*0.07;
+  pointerY+=(pointerTY-pointerY)*0.07;
+  var settling=Math.abs(pointerTX-pointerX)>0.002||Math.abs(pointerTY-pointerY)>0.002;
+
+  mvLayers.forEach(function(el){
+    var depth=parseFloat(el.getAttribute("data-depth"))||10;
+    el.style.transform="translate3d("+(pointerX*depth).toFixed(1)+"px,"
+      +(pointerY*depth-scrollY*depth*0.004).toFixed(1)+"px,0)";
+  });
+
+  /* hero layers drift at different depths as you scroll away */
+  if(scrollY<vh*1.2){
+    heroCollage.style.transform="rotate(-3deg) scale(1.08) translate3d("
+      +(pointerX*-14).toFixed(1)+"px,"+(scrollY*0.22).toFixed(1)+"px,0)";
+    heroPortal.style.transform="translate(-50%,-54%) translate3d("
+      +(pointerX*22).toFixed(1)+"px,"+(scrollY*0.34+pointerY*16).toFixed(1)+"px,0)";
+    heroInner.style.transform="translate3d("+(pointerX*8).toFixed(1)+"px,"
+      +(scrollY*0.12).toFixed(1)+"px,0)";
+    heroInner.style.opacity=String(clamp(1-scrollY/(vh*0.85),0,1));
+  }
+
+  /* sections tilt up out of the page as they enter the viewport.
+     Read every rect first, then write, so layout runs once. */
+  var jobs=[];
+  revealEls.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.bottom<-80)return;
+    if(r.top>=vh){
+      /* still below the fold: leave it untouched and fully readable,
+         ready to tilt in when it actually enters */
+      if(!el._fxDone){el.style.transform="";el.style.opacity="";}
+      el._fxDone=false;
+      return;
+    }
+    var progress=clamp((vh-r.top)/(vh*0.48),0,1);
+    jobs.push({el:el,p:progress});
+  });
+  jobs.forEach(function(job){
+    var el=job.el,p=job.p;
+    if(p>=0.92){
+      if(el._fxDone)return;
+      el._fxDone=true;
+      el.style.transform="";
+      el.style.opacity="";
+      return;
+    }
+    el._fxDone=false;
+    var e=1-Math.pow(1-p,3);   /* ease-out cubic */
+    el.style.transform="perspective(1100px) rotateX("+((1-e)*12).toFixed(2)
+      +"deg) translateY("+((1-e)*36).toFixed(1)+"px) scale("+(0.965+e*0.035).toFixed(3)+")";
+    el.style.opacity=String(0.72+e*0.28);
+  });
+
+  /* poster cards angle in 3D by their place in the rail: the centre
+     card faces you, neighbours turn away and sink back. */
+  var items=row.querySelectorAll(".rank-item");
+  if(items.length){
+    var rowRect=row.getBoundingClientRect();
+    if(rowRect.bottom>-80&&rowRect.top<vh){
+      var rowCentre=rowRect.left+rowRect.width/2;
+      var entry=clamp((vh-rowRect.top)/(vh*0.7),0,1);
+      var ee=1-Math.pow(1-entry,3);
+      var rects=[];
+      Array.prototype.forEach.call(items,function(el){
+        rects.push(el.getBoundingClientRect());
+      });
+      Array.prototype.forEach.call(items,function(el,i){
+        var r=rects[i];
+        var offset=clamp((r.left+r.width/2-rowCentre)/(rowRect.width*0.62),-1.25,1.25);
+        var away=Math.min(Math.abs(offset),1);
+        el.style.transform="rotateY("+(-offset*24).toFixed(2)+"deg) rotateX("
+          +((1-ee)*12).toFixed(2)+"deg) translateY("+((1-ee)*46).toFixed(1)
+          +"px) translateZ("+(-away*110).toFixed(0)+"px) scale("
+          +((1-away*0.07)*(0.94+ee*0.06)).toFixed(3)+")";
+        el.style.opacity=String(0.55+ee*0.45);
+      });
+    }
+  }
+
+  if(settling)requestFX();
+}
+function requestFX(){
+  if(reducedMotion||fxTicking)return;
+  fxTicking=true;
+  window.requestAnimationFrame(fxFrame);
+}
+if(!reducedMotion){
+  if("IntersectionObserver" in window){
+    var fxObserver=new IntersectionObserver(requestFX,{rootMargin:"80px"});
+    revealEls.forEach(function(el){fxObserver.observe(el);});
+    fxObserver.observe(row);
+  }
+  window.addEventListener("scroll",requestFX,{passive:true});
+  window.addEventListener("resize",requestFX);
+  row.addEventListener("scroll",requestFX,{passive:true});
+  window.addEventListener("pointermove",function(e){
+    if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
+    pointerTX=(e.clientX/window.innerWidth-0.5)*2;
+    pointerTY=(e.clientY/window.innerHeight-0.5)*2;
+    requestFX();
+  },{passive:true});
+
+  /* fine 3D tilt + gloss following the pointer across a poster */
+  var tilting=null;
+  row.addEventListener("pointermove",function(e){
+    if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return;
+    var poster=e.target.closest?e.target.closest(".poster"):null;
+    if(tilting&&tilting!==poster)resetTilt(tilting);
+    if(!poster){tilting=null;return;}
+    var r=poster.getBoundingClientRect();
+    var px=clamp((e.clientX-r.left)/r.width,0,1);
+    var py=clamp((e.clientY-r.top)/r.height,0,1);
+    tilting=poster;
+    poster.classList.add("tilting");
+    poster.style.transform="translateY(-9px) rotateX("+((0.5-py)*13).toFixed(2)
+      +"deg) rotateY("+((px-0.5)*16).toFixed(2)+"deg) scale(1.035)";
+    poster.style.setProperty("--gx",(px*100).toFixed(1)+"%");
+    poster.style.setProperty("--gy",(py*100).toFixed(1)+"%");
+  },{passive:true});
+  function resetTilt(poster){
+    poster.classList.remove("tilting");
+    poster.style.transform="";
+  }
+  row.addEventListener("pointerleave",function(){
+    if(tilting)resetTilt(tilting);
+    tilting=null;
+  });
+}
+
 refreshWatchlistCount();
 renderRow();
 renderRecent();
+requestFX();
 </script>
 </body>
 </html>
